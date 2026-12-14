@@ -160,7 +160,7 @@ internal fun Modifier.playerGestures(session: MusicSession, onSwipeUp: () -> Uni
         // requireUnconsumed: si un hijo ya se quedó el «down», el gesto no es nuestro. No lo consumimos.
         val down = awaitFirstDown(requireUnconsumed = true)
         val slop = viewConfiguration.touchSlop
-        val swipeDistance = 80.dp.toPx()
+        val swipeDistance = 56.dp.toPx()
         var maybeTap = true
         var maybeSwipe = themeNow.a.swipeUpQueue
         while (true) {
@@ -176,7 +176,9 @@ internal fun Modifier.playerGestures(session: MusicSession, onSwipeUp: () -> Uni
             }
             break
           }
-          if (maybeSwipe && delta.y < -swipeDistance && abs(delta.y) > abs(delta.x) * 2f) {
+          // Si al pasar el umbral va más de lado que hacia arriba, no es abrir la cola.
+          if (maybeSwipe && delta.getDistance() > slop && abs(delta.x) > abs(delta.y)) maybeSwipe = false
+          if (maybeSwipe && delta.y < -swipeDistance && abs(delta.y) > abs(delta.x) * 1.2f) {
             change.consume()
             haptic()
             swipeUp()

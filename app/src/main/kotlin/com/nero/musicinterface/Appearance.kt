@@ -31,6 +31,10 @@ data class Appearance(
   val showTimes: Boolean = true,
   val showExtras: Boolean = false,
   val showVolume: Boolean = false,
+  /** Botones de la barra de arriba (la X para cerrar se queda siempre). */
+  val showSleepButton: Boolean = true,
+  val showQueueButton: Boolean = true,
+  val showUnlockButton: Boolean = true,
   /** Interruptor general: si está apagado no hay ninguna animación. */
   val animations: Boolean = true,
   val animSpeed: Speed = Speed.NORMAL,
@@ -187,6 +191,7 @@ data class Appearance(
     .put("font", font.name).put("textAlign", textAlign.name)
     .put("cornerRadius", cornerRadius).put("glow", glow)
     .put("showHeader", showHeader).put("showTimes", showTimes).put("showExtras", showExtras).put("showVolume", showVolume)
+    .put("showSleepButton", showSleepButton).put("showQueueButton", showQueueButton).put("showUnlockButton", showUnlockButton)
     .put("animations", animations).put("animSpeed", animSpeed.name)
     .put("songTransition", songTransition.name).put("entrance", entrance.name).put("coverMotion", coverMotion.name)
     .put("swipe", swipe)
@@ -228,6 +233,9 @@ data class Appearance(
         showTimes = o.optBoolean("showTimes", d.showTimes),
         showExtras = o.optBoolean("showExtras", d.showExtras),
         showVolume = o.optBoolean("showVolume", d.showVolume),
+        showSleepButton = o.optBoolean("showSleepButton", d.showSleepButton),
+        showQueueButton = o.optBoolean("showQueueButton", d.showQueueButton),
+        showUnlockButton = o.optBoolean("showUnlockButton", d.showUnlockButton),
         animations = o.optBoolean("animations", d.animations),
         animSpeed = o.enum("animSpeed", d.animSpeed),
         songTransition = o.enum("songTransition", d.songTransition),

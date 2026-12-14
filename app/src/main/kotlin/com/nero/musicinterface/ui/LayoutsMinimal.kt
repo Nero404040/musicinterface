@@ -75,8 +75,8 @@ internal fun MinimalLayout(p: Playback, @Suppress("UNUSED_PARAMETER") art: Image
     Spacer(Modifier.height(44.dp))
 
     // Título enorme y artista en color de acento; deslizar cambia de canción.
-    Box(Modifier.fillMaxWidth().swipeToSkip(p)) {
-      SongSwitch(p.text, Modifier.fillMaxWidth()) { s ->
+    Box(Modifier.fillMaxWidth().swipeToSkip(p, shrinkWhenPaused = false)) {
+      SongSwitch(p.text, Modifier.fillMaxWidth(), swipeable = true) { s ->
         Column(
           Modifier.fillMaxWidth(),
           horizontalAlignment = if (center) Alignment.CenterHorizontally else Alignment.Start,

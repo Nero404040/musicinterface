@@ -316,7 +316,7 @@ internal fun QueueSheet(
                 shape = rowShape,
                 thumbShape = thumbShape,
                 modifier = rowModifier,
-                onClick = { controller.transportControls.skipToQueueItem(entry.item.queueId) },
+                onClick = { SkipSignal.next(); controller.transportControls.skipToQueueItem(entry.item.queueId) },
               )
             }
           }

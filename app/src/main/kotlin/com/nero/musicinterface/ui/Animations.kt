@@ -51,7 +51,7 @@ import kotlin.math.sin
  * carátula) y dibuja con ellos, así la canción que sale sigue enseñando lo suyo.
  */
 @Composable
-internal fun <T> SongSwitch(key: T, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
+internal fun <T> SongSwitch(key: T, modifier: Modifier = Modifier, swipeable: Boolean = false, content: @Composable (T) -> Unit) {
   val theme = LocalPlayerTheme.current
   val kind = if (theme.animate) theme.a.songTransition else Appearance.SongTransition.NONE
   if (kind == Appearance.SongTransition.NONE) {
@@ -66,14 +66,18 @@ internal fun <T> SongSwitch(key: T, modifier: Modifier = Modifier, content: @Com
     targetState = key,
     modifier = modifier,
     transitionSpec = {
-      val (enter, out) = when (kind) {
+      // Si la canción la cambió el dedo deslizando esto mismo, el movimiento ya lo hizo swipeToSkip.
+      val k = if (swipeable && SkipSignal.recentSwipe) Appearance.SongTransition.NONE else kind
+      // Siguiente: entra por la derecha; anterior: por la izquierda.
+      val dir = SkipSignal.direction
+      val (enter, out) = when (k) {
         Appearance.SongTransition.CROSSFADE ->
           fadeIn(tween(full, easing = LinearOutSlowInEasing)) to
             fadeOut(tween(full, easing = FastOutLinearInEasing))
         Appearance.SongTransition.SLIDE ->
-          (slideInHorizontally(tween(full, easing = FastOutSlowInEasing)) { it } +
+          (slideInHorizontally(tween(full, easing = FastOutSlowInEasing)) { it * dir } +
             fadeIn(tween(full, easing = LinearOutSlowInEasing))) to
-            (slideOutHorizontally(tween(full, easing = FastOutSlowInEasing)) { -it } +
+            (slideOutHorizontally(tween(full, easing = FastOutSlowInEasing)) { -it * dir } +
               fadeOut(tween(exit, easing = FastOutLinearInEasing)))
         Appearance.SongTransition.SCALE ->
           (scaleIn(tween(full, easing = FastOutSlowInEasing), initialScale = 0.82f) +
@@ -94,7 +98,8 @@ internal fun <T> SongSwitch(key: T, modifier: Modifier = Modifier, content: @Com
     contentAlignment = Alignment.Center,
     label = "songSwitch",
   ) { shown ->
-    Box(songLayer(kind, full, half), contentAlignment = Alignment.Center, propagateMinConstraints = true) { content(shown) }
+    val layerKind = if (swipeable && SkipSignal.recentSwipe) Appearance.SongTransition.NONE else kind
+    Box(songLayer(layerKind, full, half), contentAlignment = Alignment.Center, propagateMinConstraints = true) { content(shown) }
   }
 }
 

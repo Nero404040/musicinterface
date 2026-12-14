@@ -120,7 +120,7 @@ internal fun CustomizeSections(
     Appearance.TextColor.entries.map { it.label } + Appearance.Weight.entries.map { it.label }
   val kShape = listOf(tr("Forma", "Shape"), tr("Esquinas", "Corners"))
   val kClock = listOf(tr("Reloj", "Clock"), tr("Hora", "Time"), tr("Fecha", "Date")) + Appearance.ClockStyle.entries.map { it.label }
-  val kElements = listOf(tr("Elementos", "Elements"), tr("Cabecera", "Header"), tr("Tiempos", "Times"), tr("Repetir y No me gusta", "Repeat and Dislike"), tr("Volumen", "Volume"), tr("Resplandor", "Glow"))
+  val kElements = listOf(tr("Elementos", "Elements"), tr("Cabecera", "Header"), tr("Tiempos", "Times"), tr("Repetir y No me gusta", "Repeat and Dislike"), tr("Volumen", "Volume"), tr("Resplandor", "Glow"), tr("Temporizador luna", "Sleep timer moon"), tr("Cola", "Queue"), tr("Desbloquear", "Unlock"))
   val kGestures = listOf(
     tr("Gestos", "Gestures"), tr("Doble toque", "Double tap"), tr("Segundos", "Seconds"), tr("Deslizar para cambiar", "Swipe to change"), tr("Deslizar hacia arriba", "Swipe up"), tr("Cola", "Queue"),
     tr("Tocar la portada", "Tap the cover"), tr("Vibración", "Vibration"),
@@ -305,6 +305,9 @@ internal fun CustomizeSections(
         SwitchRow(tr("Tiempos", "Times"), tr("Transcurrido y total junto a la barra", "Elapsed and total next to the bar"), a.showTimes) { v -> edit { it.copy(showTimes = v) } }
         SwitchRow(tr("Repetir y No me gusta", "Repeat and Dislike"), tr("Botones extra debajo de los controles", "Extra buttons below the controls"), a.showExtras) { v -> edit { it.copy(showExtras = v) } }
         SwitchRow(tr("Volumen", "Volume"), tr("Barra de volumen debajo del reproductor", "Volume bar below the player"), a.showVolume) { v -> edit { it.copy(showVolume = v) } }
+        SwitchRow(tr("Botón del temporizador", "Sleep timer button"), tr("La luna de arriba, para apagar la música al rato", "The moon at the top, to stop the music after a while"), a.showSleepButton) { v -> edit { it.copy(showSleepButton = v) } }
+        SwitchRow(tr("Botón de la cola", "Queue button"), tr("Arriba; si lo quitas, desliza hacia arriba para ver la cola", "At the top; without it, swipe up to see the queue"), a.showQueueButton) { v -> edit { it.copy(showQueueButton = v) } }
+        SwitchRow(tr("Botón Desbloquear", "Unlock button"), tr("Arriba a la izquierda; puedes desbloquear igual con la huella", "Top left; you can still unlock with your fingerprint"), a.showUnlockButton) { v -> edit { it.copy(showUnlockButton = v) } }
         SwitchRow(tr("Resplandor", "Glow"), tr("Halo de color detrás de la portada", "Colored halo behind the cover"), a.glow) { v -> edit { it.copy(glow = v) } }
       }
     }

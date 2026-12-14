@@ -173,8 +173,9 @@ fun ControlScreen(
 
 @Composable
 private fun TopBar(isLocked: Boolean, onUnlock: () -> Unit, onClose: () -> Unit, controller: MediaController?, onQueue: (() -> Unit)?) {
+  val a = LocalPlayerTheme.current.a
   Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) {
-    if (isLocked) {
+    if (isLocked && a.showUnlockButton) {
       Row(
         Modifier.clip(CircleShape).background(Glass).clickable(onClick = onUnlock).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -185,11 +186,11 @@ private fun TopBar(isLocked: Boolean, onUnlock: () -> Unit, onClose: () -> Unit,
       }
     }
     Spacer(Modifier.weight(1f))
-    if (controller != null) {
+    if (controller != null && a.showSleepButton) {
       SleepTimerButton(controller)
       Spacer(Modifier.size(10.dp))
     }
-    if (onQueue != null) {
+    if (onQueue != null && a.showQueueButton) {
       QueueButton(onQueue)
       Spacer(Modifier.size(10.dp))
     }
@@ -377,7 +378,7 @@ internal fun CoverLayout(p: Playback, art: ImageBitmap?) {
 @Composable
 internal fun Cover(art: ImageBitmap?, p: Playback, modifier: Modifier = Modifier) {
   if (!LocalPlayerTheme.current.a.isShown(Appearance.Element.COVER)) { Box(modifier); return }
-  SongSwitch(art, modifier.coverTap(p)) { art ->
+  SongSwitch(art, modifier.coverTap(p), swipeable = true) { art ->
     if (art != null) Image(art, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
     else Box(Modifier.fillMaxSize().background(Color(0xFF1C1C24)))
   }
@@ -502,9 +503,10 @@ internal fun ControlsRow(p: Playback) {
 /** Anterior, con el estilo de botón elegido. `size` ya escalado (theme.button). */
 @Composable
 internal fun PrevButton(p: Playback, size: Dp) {
-  PlayerButton(size = size, onClick = { p.controls.skipToPrevious() }) {
+  val nudge = rememberNudge()
+  PlayerButton(size = size, onClick = { SkipSignal.previous(); nudge.kick(-1f); p.controls.skipToPrevious() }) {
     val c = buttonIconColor(false)
-    Canvas(Modifier.size(size * 0.32f)) { drawSkip(c, forward = false) }
+    Canvas(Modifier.size(size * 0.32f).graphicsLayer { translationX = nudge.value * size.toPx() * 0.14f }) { drawSkip(c, forward = false) }
   }
 }
 
@@ -513,18 +515,44 @@ internal fun PlayButton(p: Playback, size: Dp) {
   val theme = LocalPlayerTheme.current
   PlayerButton(size = size, onClick = { if (p.playing) p.controls.pause() else p.controls.play() }, emphasized = true) {
     val c = buttonIconColor(true)
-    Crossfade(p.playing, animationSpec = tween(theme.ms(250)), label = "playPause") { isPlaying ->
-      Canvas(Modifier.size(size * 0.32f)) { if (isPlaying) drawPause(c) else drawPlay(c) }
+    // El icono cambia girando un poco y con un rebote, en vez de solo fundirse.
+    Crossfade(p.playing, animationSpec = tween(theme.ms(220)), label = "playPause") { isPlaying ->
+      val pop = remember { Animatable(if (theme.animate) 0.6f else 1f) }
+      LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 600f)) }
+      Canvas(Modifier.size(size * 0.32f).graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = (1f - pop.value) * if (isPlaying) 40f else -40f }) {
+        if (isPlaying) drawPause(c) else drawPlay(c)
+      }
     }
   }
 }
 
 @Composable
 internal fun NextButton(p: Playback, size: Dp) {
-  PlayerButton(size = size, onClick = { p.controls.skipToNext() }) {
+  val nudge = rememberNudge()
+  PlayerButton(size = size, onClick = { SkipSignal.next(); nudge.kick(1f); p.controls.skipToNext() }) {
     val c = buttonIconColor(false)
-    Canvas(Modifier.size(size * 0.32f)) { drawSkip(c, forward = true) }
+    Canvas(Modifier.size(size * 0.32f).graphicsLayer { translationX = nudge.value * size.toPx() * 0.14f }) { drawSkip(c, forward = true) }
   }
+}
+
+/** Pequeño empujón del icono hacia donde va (siguiente / anterior) y vuelta con muelle. */
+internal class Nudge(private val anim: Animatable<Float, androidx.compose.animation.core.AnimationVector1D>, private val scope: kotlinx.coroutines.CoroutineScope, private val enabled: Boolean) {
+  val value: Float get() = anim.value
+  fun kick(dir: Float) {
+    if (!enabled) return
+    scope.launch {
+      anim.animateTo(dir, tween(90))
+      anim.animateTo(0f, spring(dampingRatio = 0.45f, stiffness = 500f))
+    }
+  }
+}
+
+@Composable
+internal fun rememberNudge(): Nudge {
+  val anim = remember { Animatable(0f) }
+  val scope = rememberCoroutineScope()
+  val enabled = LocalPlayerTheme.current.animate
+  return remember(enabled) { Nudge(anim, scope, enabled) }
 }
 
 /** Botón extra del reproductor nº `index` (0 = Me gusta, 1 = aleatorio…), o un hueco si no lo hay. */
@@ -629,38 +657,6 @@ internal fun Modifier.titleMarquee(): Modifier {
 internal fun smooth(v: Float): Float {
   val t = v.coerceIn(0f, 1f)
   return t * t * (3 - 2 * t)
-}
-
-/**
- * Deslizar con el dedo para cambiar de canción: hacia la izquierda, la siguiente; hacia la
- * derecha, la anterior. Lo arrastrado sigue al dedo y vuelve a su sitio con un muelle.
- */
-@Composable
-internal fun Modifier.swipeToSkip(p: Playback): Modifier {
-  val offset = remember { Animatable(0f) }
-  val scope = rememberCoroutineScope()
-  val skip by rememberUpdatedState(p)
-  if (!LocalPlayerTheme.current.a.swipe) return this
-  return this
-    .graphicsLayer {
-      translationX = offset.value
-      rotationZ = offset.value / 60f
-      alpha = 1f - (abs(offset.value) / (size.width * 1.6f)).coerceIn(0f, 0.5f)
-    }
-    .pointerInput(Unit) {
-      detectHorizontalDragGestures(
-        onHorizontalDrag = { change, dx -> change.consume(); scope.launch { offset.snapTo(offset.value + dx) } },
-        onDragEnd = {
-          val threshold = size.width * 0.22f
-          when {
-            offset.value < -threshold -> skip.controls.skipToNext()
-            offset.value > threshold -> skip.controls.skipToPrevious()
-          }
-          scope.launch { offset.animateTo(0f, spring(dampingRatio = 0.7f, stiffness = 300f)) }
-        },
-        onDragCancel = { scope.launch { offset.animateTo(0f, spring()) } },
-      )
-    }
 }
 
 @Composable
