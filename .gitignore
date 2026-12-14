@@ -1,0 +1,24 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+.kotlin
+# Claves de firma y secretos: nunca al repo
+*.jks
+*.keystore
+*.p12
+keystore.properties
+*.env
+# Ajustes locales de Claude Code
+.claude/

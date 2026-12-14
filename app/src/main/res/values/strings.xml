@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Music Interface</string>
+    <string name="tile_label">Lock screen music</string>
+</resources>
