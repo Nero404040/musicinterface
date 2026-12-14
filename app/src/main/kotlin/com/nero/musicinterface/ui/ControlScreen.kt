@@ -152,7 +152,7 @@ fun ControlScreen(
               action = if (isLocked) tr("Desbloquear y conceder", "Unlock and grant") else tr("Conceder permiso", "Grant permission"),
               onAction = onGrantAccess,
             )
-            session.controller == null -> Message(text = tr("YT Music no está abierto.", "YT Music isn't open."))
+            session.controller == null -> Message(text = tr("No hay ninguna app de música abierta.", "No music app is open."))
             else -> EntranceAnimation { Player(session, artImage) }
           }
         }
@@ -389,7 +389,7 @@ internal fun OutputHeader(controller: MediaController) {
   val theme = LocalPlayerTheme.current
   if (!theme.a.showHeader || !theme.a.isShown(Appearance.Element.HEADER)) return
   val context = LocalContext.current
-  // El selector de salida del sistema, pero para YT Music (no para esta app, que no suena).
+  // El selector de salida del sistema, pero para la app de música (no para esta app, que no suena).
   val openSwitcher = {
     runCatching {
       context.sendBroadcast(

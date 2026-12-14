@@ -4,11 +4,11 @@
 
 # Musicinterface
 
-**A big, customizable YouTube Music player on your Android lock screen, so you don't have to unlock your phone every time.**
+**A big, customizable music player on your Android lock screen, so you don't have to unlock your phone every time.**
 
-Turn on *music mode* and whenever the screen comes on while YT Music is open, a full player is already there over the lock screen: cover art, progress bar, play / pause / skip, your queue (*Up next*), output device, volume and a sleep timer. Swipe the cover to change songs, double-tap the sides to jump ±10 s. Close it with the ✕ and it stays off until you turn it on again from the quick settings tile.
+Turn on *music mode* and whenever the screen comes on while music is on, a full player is already there over the lock screen: cover art, progress bar, play / pause / skip, your queue (*Up next*), output device, volume and a sleep timer. Swipe the cover to change songs, double-tap the sides to jump ±10 s. Close it with the ✕ and it stays off until you turn it on again from the quick settings tile.
 
-Works with the official **YouTube Music** app and with **ReVanced Music**.
+Works with **any music app**: YouTube Music (official and ReVanced), **Spotify**, Apple Music, Deezer, Tidal, Amazon Music, SoundCloud… It controls whichever one is playing; if several are open, YouTube Music and Spotify go first. The queue (*Up next*) shows up only if the app shares it (YouTube Music does).
 
 ### Highlights
 
@@ -25,7 +25,7 @@ Get the latest `musicinterface-vX.Y.Z.apk` from **[Releases](../../releases/late
 
 Each release also includes `SHA256SUMS.txt` if you want to check the file.
 
-**Requirements:** Android 12 or newer, and YouTube Music (official or ReVanced). iPhone is not supported: iOS doesn't allow apps to do this.
+**Requirements:** Android 12 or newer, and any music app. iPhone is not supported: iOS doesn't let apps draw over the lock screen or control other apps' music, not even Spotify's.
 
 ## Setup guide
 
@@ -54,7 +54,7 @@ Android blocks notification access for apps installed from an APK until you allo
 
 Open **Music Interface**. Any missing permission appears as a card at the top with a button:
 
-1. **Notification access** → find *Music Interface* in the list → turn it on → Allow. It's what lets the app see and control YT Music. It doesn't read or store your notifications.
+1. **Notification access** → find *Music Interface* in the list → turn it on → Allow. It's what lets the app see and control your music app. It doesn't read or store your notifications.
 2. **Notifications** → Allow. Used for a split second to open the player when the screen turns on; nothing is shown to you.
 3. **Full-screen notifications** (Android 14+) → turn on *Allow full-screen notifications* for Music Interface. This is what lets the player appear over the lock screen.
 
@@ -63,7 +63,7 @@ Open **Music Interface**. Any missing permission appears as a card at the top wi
 - In the app, switch on **Lock screen music**, or
 - add the **Lock screen music** tile to quick settings and use it from the lock screen (it works without unlocking).
 
-Play something in YouTube Music, lock the phone, turn the screen on. The ✕ on the player turns the mode off until you switch it on again.
+Play something in your music app, lock the phone, turn the screen on. The ✕ on the player turns the mode off until you switch it on again.
 
 ### 5. Your system
 
@@ -135,7 +135,7 @@ Xiaomi is the strictest; do all of these:
 - **App launch:** Settings → Battery → **App launch** → Music Interface → turn off *Manage automatically*, then turn on **Auto-launch, Secondary launch and Run in background**.
 - **Battery optimization:** Settings → Apps → Music Interface → Battery → *Don't allow* optimization.
 - **Lock screen:** App info → Notifications → allow *Lock screen notifications*.
-- Note: Huawei phones without Google services can't run YouTube Music officially, so the app only makes sense if YT Music works on your device.
+- Note: Huawei phones without Google services can't run YouTube Music officially, but the app works with any other music app you have (Spotify, Huawei Music…).
 
 </details>
 
@@ -157,7 +157,7 @@ These are close to stock Android:
 | Problem | Fix |
 |---|---|
 | The **Notification access** switch is greyed out | Allow *restricted settings* (step 2). |
-| The player **never** appears | Check the three permission cards are gone in the app, *Lock screen music* is on and YT Music has something loaded (playing or paused). |
+| The player **never** appears | Check the three permission cards are gone in the app, *Lock screen music* is on and your music app has something loaded (playing or paused). |
 | It **stops appearing after a while** | Battery saver killed it: follow your system's section, then open the app once. |
 | It appears but **asks to unlock** when I touch it | Touch the player controls, not the empty background; the *Unlock* button is the only thing that unlocks. |
 | Closed it with ✕ and it doesn't come back | That's intended: ✕ turns the mode off. Turn it on from the tile or the app. |
@@ -168,7 +168,7 @@ These are close to stock Android:
 
 ## Privacy
 
-- Permissions: notification access (to control YT Music), notifications and full-screen notifications (to open the player over the lock screen), internet (only for queue cover art).
+- Permissions: notification access (to control your music app), notifications and full-screen notifications (to open the player over the lock screen), internet (only for queue cover art).
 - Nothing leaves your phone except the requests for those cover images to Google's image servers (HTTPS only, no cookies, no account).
 - No analytics, no ads, no backups of your data.
 

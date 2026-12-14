@@ -82,7 +82,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.sin
 
-// Panel de la cola «Siguiente» que publica YT Music en su sesión multimedia.
+// Panel de la cola «Siguiente» que publica la app de música en su sesión multimedia.
 
 /** Fondo del panel: casi negro, un pelín translúcido. */
 private val QueueSheetBg = Color(0xFF14141A)
@@ -283,7 +283,7 @@ internal fun QueueSheet(
 
       if (queue.isEmpty()) {
         Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 48.dp), contentAlignment = Alignment.Center) {
-          Text(tr("YT Music no ha compartido la cola.", "YT Music hasn't shared the queue."), color = Muted, fontSize = 15.sp, fontFamily = theme.fontFamily)
+          Text(tr("Esta app no comparte su cola.", "This app doesn't share its queue."), color = Muted, fontSize = 15.sp, fontFamily = theme.fontFamily)
         }
       } else {
         LazyColumn(

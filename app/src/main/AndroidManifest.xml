@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Para cargar los iconos de los botones extra (Me gusta, aleatorio…) del reproductor. -->
+    <!-- Para cargar los iconos de los botones extra (Me gusta, aleatorio…) del reproductor.
+         Solo se ven las apps de música (las que ofrecen un MediaBrowserService), no todas. -->
     <queries>
         <package android:name="app.revanced.android.apps.youtube.music" />
         <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.spotify.music" />
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent>
     </queries>
 
     <!-- Solo para abrir el reproductor encima del bloqueo (ver MediaListenerService).

@@ -128,10 +128,10 @@ internal fun EditorScreen(
           EditorCanvas(state, p, art)
           if (p == null) {
             NoMusicHint(
-              if (session.hasAccess) tr("Abre YT Music para editar con tu canción", "Open YT Music to edit with your song")
+              if (session.hasAccess) tr("Pon música para editar con tu canción", "Play some music to edit with your song")
               else tr(
-                "Abre YT Music para editar con tu canción\n(falta el permiso «Acceso a notificaciones»)",
-                "Open YT Music to edit with your song\n(missing the \"Notification access\" permission)",
+                "Pon música para editar con tu canción\n(falta el permiso «Acceso a notificaciones»)",
+                "Play some music to edit with your song\n(missing the \"Notification access\" permission)",
               ),
               Modifier.align(Alignment.TopCenter).padding(top = 44.dp),
             )

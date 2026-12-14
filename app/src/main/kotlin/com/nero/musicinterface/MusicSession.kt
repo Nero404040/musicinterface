@@ -28,7 +28,7 @@ class MusicSession(private val context: Context) {
     private set
   var playback by mutableStateOf<PlaybackState?>(null)
     private set
-  /** Cola del reproductor («Siguiente»: lo que viene y las relacionadas que añade YT Music). */
+  /** Cola del reproductor («Siguiente»: lo que viene; YT Music añade también relacionadas). */
   var queue by mutableStateOf<List<MediaSession.QueueItem>>(emptyList())
     private set
   var queueTitle by mutableStateOf<CharSequence?>(null)
@@ -36,14 +36,25 @@ class MusicSession(private val context: Context) {
 
   private val callback = object : MediaController.Callback() {
     override fun onMetadataChanged(m: MediaMetadata?) { metadata = m }
-    override fun onPlaybackStateChanged(s: PlaybackState?) { playback = s }
+    override fun onPlaybackStateChanged(s: PlaybackState?) {
+      playback = s
+      // Si esta se pausa y otra app está sonando, pasamos a esa.
+      if (s?.state != PlaybackState.STATE_PLAYING) repick()
+    }
     override fun onQueueChanged(q: MutableList<MediaSession.QueueItem>?) { queue = q.orEmpty().toList() }
     override fun onQueueTitleChanged(t: CharSequence?) { queueTitle = t }
     override fun onSessionDestroyed() { bind(null) }
   }
 
   private val sessionsListener = MediaSessionManager.OnActiveSessionsChangedListener { list ->
-    bind(Players.pickPreferred(list.orEmpty()) { it.packageName })
+    bind(Players.pick(list.orEmpty()))
+  }
+
+  private fun repick() {
+    if (!hasAccess) return
+    val list = runCatching { manager.getActiveSessions(listenerComponent) }.getOrNull() ?: return
+    val best = Players.pick(list) ?: return
+    if (best.playbackState?.state == PlaybackState.STATE_PLAYING) bind(best)
   }
 
   fun start() {

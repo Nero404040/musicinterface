@@ -171,7 +171,7 @@ internal fun FreePiece(e: Appearance.Element, p: Playback, art: ImageBitmap?, pl
 }
 
 /**
- * Lo mismo que FreePiece pero sin música (para el editor cuando YT Music no está abierto): un
+ * Lo mismo que FreePiece pero sin música (para el editor cuando no hay música): un
  * ejemplo con el mismo tamaño y estilo, que no hace nada al tocarlo.
  */
 @Composable

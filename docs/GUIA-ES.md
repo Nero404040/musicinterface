@@ -6,11 +6,11 @@
 
 # Music Interface
 
-**Un reproductor de YouTube Music grande y personalizable en la pantalla de bloqueo de tu Android, para que no tengas que desbloquear el móvil cada dos por tres.**
+**Un reproductor de música grande y personalizable en la pantalla de bloqueo de tu Android, para que no tengas que desbloquear el móvil cada dos por tres.**
 
-Activa el *modo música* y, cada vez que se encienda la pantalla con YT Music abierto, tendrás un reproductor completo sobre la pantalla de bloqueo: carátula, barra de progreso, reproducir / pausa / siguiente, tu cola (*A continuación*), dispositivo de salida, volumen y temporizador para dormir. Desliza la carátula para cambiar de canción y toca dos veces en los lados para saltar ±10 s. Si lo cierras con la ✕, se queda desactivado hasta que vuelvas a encenderlo desde el botón de ajustes rápidos.
+Activa el *modo música* y, cada vez que se encienda la pantalla con música puesta, tendrás un reproductor completo sobre la pantalla de bloqueo: carátula, barra de progreso, reproducir / pausa / siguiente, tu cola (*A continuación*), dispositivo de salida, volumen y temporizador para dormir. Desliza la carátula para cambiar de canción y toca dos veces en los lados para saltar ±10 s. Si lo cierras con la ✕, se queda desactivado hasta que vuelvas a encenderlo desde el botón de ajustes rápidos.
 
-Funciona con la app oficial de **YouTube Music** y con **ReVanced Music**.
+Funciona con **cualquier app de música**: YouTube Music (oficial y ReVanced), **Spotify**, Apple Music, Deezer, Tidal, Amazon Music, SoundCloud… Controla la que esté sonando; si hay varias abiertas, van primero YouTube Music y Spotify. La cola (*A continuación*) solo sale si la app la comparte (YouTube Music sí).
 
 ### Lo más destacado
 
@@ -27,7 +27,7 @@ Descarga el último `musicinterface-vX.Y.Z.apk` desde **[Releases](../../../rele
 
 Cada versión incluye también `SHA256SUMS.txt`, por si quieres comprobar el archivo.
 
-**Requisitos:** Android 12 o posterior y YouTube Music (oficial o ReVanced). En iPhone no funciona: iOS no permite que las apps hagan esto.
+**Requisitos:** Android 12 o posterior y cualquier app de música. En iPhone no funciona: iOS no deja que una app se ponga encima de la pantalla de bloqueo ni que controle la música de otras apps, tampoco la de Spotify.
 
 ## Guía de configuración
 
@@ -54,7 +54,7 @@ Android bloquea el acceso a las notificaciones a las apps instaladas desde un AP
 
 Abre **Music Interface**. Cada permiso que falte aparece arriba como una tarjeta con un botón:
 
-1. **Acceso a notificaciones** → busca *Music Interface* en la lista → actívalo → Permitir. Es lo que permite a la app ver y controlar YT Music. No lee ni guarda tus notificaciones.
+1. **Acceso a notificaciones** → busca *Music Interface* en la lista → actívalo → Permitir. Es lo que permite a la app ver y controlar tu app de música. No lee ni guarda tus notificaciones.
 2. **Notificaciones** → Permitir. Se usa durante una fracción de segundo para abrir el reproductor al encenderse la pantalla; no verás nada.
 3. **Notificaciones a pantalla completa** (Android 14 o posterior) → activa el permiso para Music Interface. Es lo que deja que el reproductor aparezca sobre la pantalla de bloqueo.
 
@@ -63,7 +63,7 @@ Abre **Music Interface**. Cada permiso que falte aparece arriba como una tarjeta
 - En la app, activa **Música en bloqueo**, o
 - añade el botón **Música en bloqueo** a los ajustes rápidos y úsalo desde la pantalla de bloqueo (funciona sin desbloquear).
 
-Pon algo en YouTube Music, bloquea el móvil y enciende la pantalla. La ✕ del reproductor desactiva el modo hasta que lo vuelvas a encender.
+Pon algo en tu app de música, bloquea el móvil y enciende la pantalla. La ✕ del reproductor desactiva el modo hasta que lo vuelvas a encender.
 
 ### 5. Tu sistema
 
@@ -135,7 +135,7 @@ Xiaomi es la más estricta; haz todo esto:
 - **Inicio de aplicaciones:** Ajustes → Batería → **Inicio de aplicaciones** → Music Interface → desactiva *Gestionar automáticamente* y activa a mano **inicio automático, inicio secundario y ejecución en segundo plano**.
 - **Optimización de batería:** Ajustes → Aplicaciones → Music Interface → Batería → no permitas que optimice la app.
 - **Pantalla de bloqueo:** información de la app → Notificaciones → permite las notificaciones en la pantalla de bloqueo.
-- Nota: los Huawei sin servicios de Google no pueden usar YouTube Music de forma oficial, así que la app solo tiene sentido si YT Music te funciona en el móvil.
+- Nota: los Huawei sin servicios de Google no pueden usar YouTube Music de forma oficial, pero la app funciona con cualquier otra app de música que tengas (Spotify, Huawei Música…).
 
 </details>
 
@@ -157,7 +157,7 @@ Son muy parecidos a Android puro:
 | Problema | Solución |
 |---|---|
 | El interruptor de **Acceso a notificaciones** sale en gris | Permite los *ajustes restringidos* (paso 2). |
-| El reproductor **no aparece nunca** | Comprueba que en la app ya no sale ninguna de las tres tarjetas de permisos, que *Música en bloqueo* está activado y que YT Music tiene algo cargado (sonando o en pausa). |
+| El reproductor **no aparece nunca** | Comprueba que en la app ya no sale ninguna de las tres tarjetas de permisos, que *Música en bloqueo* está activado y que tu app de música tiene algo cargado (sonando o en pausa). |
 | **Deja de aparecer al cabo de un rato** | El ahorro de batería la ha cerrado: sigue la sección de tu sistema y abre la app una vez. |
 | Aparece, pero **me pide desbloquear** al tocarlo | Toca los controles del reproductor, no el fondo vacío; solo el botón *Desbloquear* desbloquea el móvil. |
 | Lo cerré con la ✕ y no vuelve | Es lo esperado: la ✕ desactiva el modo. Vuelve a activarlo desde el botón de ajustes rápidos o desde la app. |
@@ -168,7 +168,7 @@ En [dontkillmyapp.com](https://dontkillmyapp.com) (en inglés) hay capturas de e
 
 ## Privacidad
 
-- Permisos: acceso a notificaciones (para controlar YT Music), notificaciones y notificaciones a pantalla completa (para abrir el reproductor sobre la pantalla de bloqueo) e internet (solo para las carátulas de la cola).
+- Permisos: acceso a notificaciones (para controlar tu app de música), notificaciones y notificaciones a pantalla completa (para abrir el reproductor sobre la pantalla de bloqueo) e internet (solo para las carátulas de la cola).
 - Nada sale de tu móvil salvo las peticiones de esas carátulas a los servidores de imágenes de Google (solo por HTTPS, sin cookies y sin cuenta).
 - Sin analíticas, sin anuncios y sin copias de seguridad de tus datos.
 

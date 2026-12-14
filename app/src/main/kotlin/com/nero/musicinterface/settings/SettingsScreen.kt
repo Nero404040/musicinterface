@@ -141,7 +141,7 @@ internal fun SettingsScreen(state: SettingsState, actions: SettingsActions, prev
     SettingsCard(side) {
       SwitchRow(
         tr("Música en bloqueo", "Music on lock screen"),
-        tr("Sale al encender la pantalla con YT Music abierto. La X del reproductor lo apaga; vuelve a activarlo aquí o en los ajustes rápidos.", "Shows up when you turn on the screen with YT Music open. The player's X turns it off; turn it back on here or in Quick Settings."),
+        tr("Sale al encender la pantalla con música puesta (YT Music, Spotify o cualquier app). La X del reproductor lo apaga; vuelve a activarlo aquí o en los ajustes rápidos.", "Shows up when you turn on the screen with music on (YT Music, Spotify or any app). The player's X turns it off; turn it back on here or in Quick Settings."),
         state.lockModeOn,
         onChange = actions.setLockMode,
       )

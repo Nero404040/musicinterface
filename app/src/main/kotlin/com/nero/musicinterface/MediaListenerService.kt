@@ -22,7 +22,7 @@ import android.util.Log
  * No leemos ni guardamos ninguna notificación.
  *
  * Como el sistema mantiene este servicio vivo, lo aprovechamos para vigilar el encendido de
- * pantalla: si el modo está activo y YT Music está abierto, abrimos el reproductor encima del bloqueo.
+ * pantalla: si el modo está activo y hay una app de música abierta, abrimos el reproductor encima del bloqueo.
  */
 class MediaListenerService : NotificationListenerService() {
   private var registered = false
@@ -110,7 +110,7 @@ class MediaListenerService : NotificationListenerService() {
   private fun isPlayerOpen(): Boolean = try {
     val sessions = getSystemService(MediaSessionManager::class.java)
       .getActiveSessions(ComponentName(this, MediaListenerService::class.java))
-    Players.pickPreferred(sessions) { it.packageName } != null
+    Players.pick(sessions) != null
   } catch (_: SecurityException) {
     false
   }
